@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aapke liye ek card – WishCard</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Caveat:wght@400;700&family=Hind:wght@400;500&family=Kalam:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="view">
+<main class="viewer">
+  <p id="loading">Card load ho raha hai…</p>
+
+  <div id="gate" class="gate" hidden>
+    <div class="gift" aria-hidden="true">🎁</div>
+    <h1 id="gateTitle">Aapke liye ek card hai</h1>
+    <button id="openBtn" class="btn primary">Card kholo</button>
+  </div>
+
+  <div id="reveal" hidden>
+    <canvas id="card" width="1080" height="1350"></canvas>
+    <div class="actions center">
+      <button class="btn" id="dlBtn">Download PNG</button>
+      <a class="btn primary" href="index.html">Apna card banao</a>
+    </div>
+  </div>
+
+  <p id="err" class="err" hidden>Yeh card nahi mila. Link poora copy hua hai ya nahi, check karo.</p>
+</main>
+<script src="js/render.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/view.js"></script>
+</body>
+</html>

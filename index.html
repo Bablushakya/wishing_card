@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WishCard – Free Christmas & New Year Card Maker</title>
+<meta name="description" content="Naam aur message likho, card banao, link WhatsApp par bhejo. Christmas aur New Year wishes – free, Hindi, English, Hinglish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Caveat:wght@400;700&family=Hind:wght@400;500&family=Kalam:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>WishCard</h1>
+  <p>Card banao, link bhejo. Free hai.</p>
+</header>
+
+<main class="studio">
+  <section class="stage" aria-label="Card preview">
+    <canvas id="card" width="1080" height="1350"></canvas>
+  </section>
+
+  <section class="panel">
+    <h2>Template</h2>
+    <div id="templates" class="chips"></div>
+
+    <h2>Card ki details</h2>
+    <label>Heading
+      <input id="title" maxlength="40" placeholder="Merry Christmas">
+    </label>
+    <label>Kisko bhej rahe ho
+      <input id="to" maxlength="40" placeholder="Rahul">
+    </label>
+    <label>Message
+      <textarea id="msg" rows="4" maxlength="300" placeholder="Apna message likho ya neeche se chuno"></textarea>
+      <small><span id="count">0</span>/300</small>
+    </label>
+
+    <h2>Ready messages</h2>
+    <div class="tabs" id="langTabs">
+      <button data-l="all" class="on">Sab</button>
+      <button data-l="en">English</button>
+      <button data-l="hi">हिंदी</button>
+      <button data-l="hing">Hinglish</button>
+    </div>
+    <div id="msgList" class="msglist"></div>
+
+    <h2>Style</h2>
+    <div id="emojis" class="emojis"></div>
+    <label>Font
+      <select id="font">
+        <option value="Kalam">Kalam (hindi + english)</option>
+        <option value="Baloo 2">Baloo (hindi + english)</option>
+        <option value="Playfair Display">Playfair (english)</option>
+        <option value="Caveat">Caveat (english)</option>
+      </select>
+    </label>
+
+    <h2>Sender</h2>
+    <label>Aapka naam
+      <input id="from" maxlength="40" placeholder="Amit">
+    </label>
+    <label class="check"><input type="checkbox" id="showFrom" checked> Card par mera naam dikhao</label>
+
+    <div class="actions">
+      <button class="btn primary" id="shareBtn">Link banao</button>
+      <button class="btn wa" id="waBtn">WhatsApp</button>
+      <button class="btn" id="dlBtn">Download PNG</button>
+    </div>
+    <div id="result" class="result" hidden>
+      <input id="link" readonly>
+      <button class="btn" id="copyBtn">Copy</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+</main>
+
+<script src="js/messages.js"></script>
+<script src="js/render.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /cards/{id} {
+      allow get: if true;                 // link se card khulega
+      allow list: if false;               // koi sab cards list nahi kar sakta
+      allow create: if request.resource.data.keys().hasOnly(['t','title','to','msg','from','font','emoji','createdAt'])
+                    && request.resource.data.msg is string && request.resource.data.msg.size() <= 300
+                    && request.resource.data.to is string && request.resource.data.to.size() <= 40
+                    && request.resource.data.from is string && request.resource.data.from.size() <= 40;
+      allow update, delete: if false;
+    }
+  }
+}
